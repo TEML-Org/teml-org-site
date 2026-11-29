@@ -110,6 +110,17 @@ A command can be issued from three kinds of trigger:
 - **An automation**: `trigger: { automation: PaymentRequester }`
 - **An external system calling our API**, for example a webhook: `trigger: { system: PaymentProvider }`
 
+When the same command is issued from more than one place, `trigger` lists each one. Guests book online and the front desk books by phone, so both screens issue `BookRoom`:
+
+```yaml
+- BookRoom:
+    trigger:
+      - screen: RoomSearch
+      - screen: FrontDeskConsole
+```
+
+A list has at least two triggers and names each screen or system once. An automation is always a slice's only trigger.
+
 ### View slices
 
 A view slice shows where a read model is **read**: on screens, or by an automation that works from it as a to-do list.
