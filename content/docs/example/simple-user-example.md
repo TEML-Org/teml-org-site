@@ -79,10 +79,10 @@ A slice defines a unit of work in an application. The unit of work is triggered 
 
 Properties of slices include:
 
-- _agg_: <optional> The name of the aggregate that is affected by the slice.
-- _command_: <optional> If not defined, a command is inferred and will have the same name as the slice. A command name should be imperative (ie: 'DoSomething!')
-- _events_: <required> The events that result from the command, usually just one. The name of an event must be in the past-tense. An event name should be declarative (ie: 'ItWasDone')
-- _views_: <optional> If the events will affect any views, list the views' names here. To say which properties the slice touches, write `- UserView: [id, age]`.
+- _agg_: (optional) The name of the aggregate that is affected by the slice.
+- _command_: (optional) If not defined, a command is inferred and will have the same name as the slice. A command name should be imperative (ie: 'DoSomething!')
+- _events_: (required) The events that result from the command, usually just one. The name of an event must be in the past-tense. An event name should be declarative (ie: 'ItWasDone')
+- _views_: (optional) If the events will affect any views, list the views' names here. To say which properties the slice touches, write `- UserView: [id, age]`.
 
 A slice can also have a `trigger` for the command (a screen, an automation or an external system) and Given/When/Then `specs`, and there are view slices that show where a view is read. See the [Introduction](../) and the [Specification](../specification/).
 
