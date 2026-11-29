@@ -44,6 +44,14 @@ TEML sits halfway between everyday words and code: anyone on the team can read i
 3. **Keep the model as text.** `order.teml.yaml` lives in Git next to the code. A change to it goes through a pull request like any other, and the [TEML GitHub Action](https://github.com/TEML-Org/teml-action) shows the change slice by slice.
 4. **Connect it to development.** Today, `teml check` catches gaps in the model, and each step's *given / then* examples tell developers what to build and test. Later, tools could use a complete model to help write those tests and the code. That's the direction TEML is heading; it doesn't do it yet.
 
+## **See complete models**
+
+These models live in the [TEML spec](https://github.com/TEML-Org/Teml-spec/tree/main/Examples), and the boards are drawn straight from them. Open one in the viewer to click through every step, or read its TEML.
+
+- **Hotel booking.** The classic Event Modeling example: guests find and book a room and pay online, the front desk checks them in and out, and housekeeping cleans. [See the board](/demos/#hotel) · [Open in the viewer](https://tools.teml.org/?example=hotel) · [Read the TEML](https://github.com/TEML-Org/Teml-spec/blob/main/Examples/hotel.teml.yaml)
+- **Store returns.** New features for a store that is already running: customers return what they don't want, the carrier brings it back, the warehouse inspects it, and the customer is refunded. [See the board](/demos/#returns) · [Open in the viewer](https://tools.teml.org/?example=returns) · [Read the TEML](https://github.com/TEML-Org/Teml-spec/blob/main/Examples/returns.teml.yaml)
+- **Clinic appointments.** Patients book online or by phone, get a text reminder, check in at the front desk and see a doctor, with a picture of each screen. [See the board](/demos/#clinic) · [Open in the viewer](https://tools.teml.org/?example=clinic) · [Read the TEML](https://github.com/TEML-Org/Teml-spec/blob/main/Examples/clinic.teml.yaml)
+
 ## **Do this with your own project**
 
 Pick the path that fits you. Both work from the same board, so the whole team sees the same picture.
@@ -52,7 +60,7 @@ Pick the path that fits you. Both work from the same board, so the whole team se
 
 You don't need to write any YAML to work from an Event Model.
 
-- **Read a board.** [Explore the order example](https://tools.teml.org/?src=https%3A%2F%2Fteml.org%2Fguide%2Forder.teml.yaml), or the bigger [demos](/demos/). Click a step to see its user story and the examples that say how it should behave.
+- **Read a board.** [Explore the order example](https://tools.teml.org/?src=https%3A%2F%2Fteml.org%2Fguide%2Forder.teml.yaml), or one of the [complete models](#see-complete-models). Click a step to see its user story and the examples that say how it should behave.
 - **Agree on behaviour.** Each step's examples read as *given* this happened, *when* someone does this, *then* that follows. See [describe the behaviour](docs/example/getting-started/#8-describe-the-behaviour).
 - **Track the work.** Mark each step as planned, in progress or done, with the user story and ticket next to it. See [track the work](docs/example/getting-started/#7-track-the-work).
 - **See the screens.** Attach a sketch or mock-up of each screen to the steps that use it. See [show the screens](docs/example/getting-started/#9-show-the-screens).
