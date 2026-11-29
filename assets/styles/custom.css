@@ -1,3 +1,28 @@
+/* Roboto and Roboto Mono, served from static/fonts/ (the files the hugo-book theme shipped until it switched to system fonts). */
+@font-face {
+  font-family: 'Roboto';
+  font-style: normal;
+  font-weight: 400;
+  font-display: fallback;
+  src: url(/fonts/roboto-v27-latin-regular.woff2) format('woff2');
+}
+@font-face {
+  font-family: 'Roboto';
+  font-style: normal;
+  font-weight: 700;
+  font-display: fallback;
+  src: url(/fonts/roboto-v27-latin-700.woff2) format('woff2');
+}
+@font-face {
+  font-family: 'Roboto Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: fallback;
+  src: url(/fonts/roboto-mono-v13-latin-regular.woff2) format('woff2');
+}
+body { font-family: 'Roboto', sans-serif; }
+code { font-family: 'Roboto Mono', monospace; }
+
 /* Guide snippets: a bar with the file name, a Copy button and an Open in viewer link, over the code. */
 .teml-snippet {
   margin: 1rem 0;
