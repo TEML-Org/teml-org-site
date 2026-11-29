@@ -1,11 +1,11 @@
-// Guide snippets: a bar with the file name, a Copy button and an Open in viewer link, over the code.
+/* Guide snippets: a bar with the file name, a Copy button and an Open in viewer link, over the code. */
 .teml-snippet {
   margin: 1rem 0;
   border: 1px solid var(--gray-200);
   border-radius: 6px;
   overflow: hidden;
-  .highlight, pre { margin: 0; border-radius: 0; }
 }
+.teml-snippet .highlight, .teml-snippet pre { margin: 0; border-radius: 0; }
 .teml-snippet-bar {
   display: flex;
   flex-wrap: wrap;
@@ -27,5 +27,5 @@
   cursor: pointer;
 }
 .teml-copy:focus-visible { outline: 2px solid var(--color-link); outline-offset: 1px; }
-.teml-open { font-weight: 600; }
+.teml-open { font-weight: 600; flex: none; }  /* the theme gives every link flex: auto */
 .markdown img { border: 1px solid var(--gray-200); border-radius: 6px; }
