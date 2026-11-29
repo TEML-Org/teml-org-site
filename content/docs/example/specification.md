@@ -1,17 +1,18 @@
 ---
 weight: 200
-title: "Specification (v-alpha-003)"
+title: "Specification (v-beta-001)"
 ---
 
 # TEML Specification
 
-> Copied from [`spec/teml-alpha-003.md`](https://github.com/TEML-Org/Teml-spec/blob/main/spec/teml-alpha-003.md) in the Teml-spec repository. Edit it there, then run `scripts/sync-from-spec.py`.
+> Copied from [`spec/teml-beta-001.md`](https://github.com/TEML-Org/Teml-spec/blob/main/spec/teml-beta-001.md) in the Teml-spec repository. Edit it there, then run `scripts/sync-from-spec.py`.
 
-**Version:** `teml.org/v-alpha-003` (draft)
-**Status:** Working draft. Anything here may change before the first stable version.
-**Machine-readable schema:** [`schema/teml-alpha-003.schema.json`](/schema/teml-alpha-003.schema.json)
+**Version:** `teml.org/v-beta-001` (beta)
+**Status:** Beta, published on 2026-11-29. This version receives corrections only; every other change goes into the next version (§15).
+**Machine-readable schema:** [`schema/teml-beta-001.schema.json`](/schema/teml-beta-001.schema.json)
 **Website:** <https://teml.org>
-**Previous version:** [`teml.org/v-alpha-002`](https://github.com/TEML-Org/Teml-spec/blob/main/spec/teml-alpha-002.md). See [Changes from v-alpha-002](#changes-from-v-alpha-002) at the end.
+**Previous version:** [`teml.org/v-alpha-003`](https://github.com/TEML-Org/Teml-spec/blob/main/spec/teml-alpha-003.md). See [Changes from v-alpha-003](#changes-from-v-alpha-003) at the end.
+
 
 ---
 
@@ -91,7 +92,7 @@ slices:
 Compliant documents **MAY** start with this comment, which lets YAML-aware editors provide autocomplete and validation:
 
 ```yaml
-# yaml-language-server: $schema=https://teml.org/schema/teml-alpha-003.schema.json
+# yaml-language-server: $schema=https://teml.org/schema/teml-beta-001.schema.json
 ```
 
 ### 3.1 Extensions
@@ -105,7 +106,7 @@ In compliant documents, every other key that this spec does not define is an err
 A large model is easier to read and review in several files. The model's **root** file lists the other files, its **parts**, in `include`:
 
 ```yaml
-apiVersion: teml.org/v-alpha-003
+apiVersion: teml.org/v-beta-001
 metadata:
   name: Hotel
 include:
@@ -129,7 +130,7 @@ Read on its own, a part has no `apiVersion`, so it is a sketch: a processor can 
 ## 4. Document structure
 
 ```yaml
-apiVersion: teml.org/v-alpha-003
+apiVersion: teml.org/v-beta-001
 metadata:
   name: sample
 include:     []    # other files of the model                §3.2
@@ -151,7 +152,7 @@ Each section is optional, but a model without `slices` describes nothing. Sectio
 The version of the TEML specification the document follows. It is a string of the form `teml.org/<version>`. For this version it **MUST** be:
 
 ```yaml
-apiVersion: teml.org/v-alpha-003
+apiVersion: teml.org/v-beta-001
 ```
 
 ### 4.2 `metadata`
@@ -818,40 +819,10 @@ Following Event Modeling convention: commands are blue, events orange, read mode
 
 A screen is drawn in each slice that uses it, so each slice can show the screen as it looks there. Tools **SHOULD** show the wireframe on the screen's sticky, for example as a thumbnail that opens full size, using the slice's own `wireframe` (§12.5, §12.6) and otherwise the screen's (§10.2). A `wireframe` that isn't an image, such as a link to a design tool, is shown as a link. A tool that opened the model from a URL resolves relative paths against that URL.
 
-## Changes from v-alpha-002
+## Changes from v-alpha-003
 
-v-alpha-003 removes features rather than adding them. Each removed feature had a simpler equivalent already in the language.
+v-beta-001 is v-alpha-003 published as the first beta version (§15). The language is the same: every document that is valid under v-alpha-003 is valid under v-beta-001 and means the same thing. What changes is the promise. From this version on, a published version receives corrections only, breaking changes are rare and come with migration steps, and the error and warning codes in §14 keep their meaning.
 
-- **Removed: YAML anchors, aliases and merge keys** (§5). References are always names. This removes the anchor rules, the define-before-use rule, and the `x` marker. Sections can now appear in any order.
-- **Changed: view updates** (§12.4). `- <<: *UserView` with `prop: x` lines becomes `- UserView: [prop, …]`. Restating a property's type is no longer allowed.
-- **Changed: one name per primitive type** (§6.3), and fewer primitives. The aliases (`guid`, `string`, `integer` and so on) are gone, as are `float`, `time`, `dur` and `uri`. Any of them can be added back later without breaking documents.
-- **Changed: one way to write a list type** (§6.1). `[s]` is gone; use `s[]`. For a list of objects, define a named type and use `Name[]`.
-- **Changed: one rule for references** (§5). In a compliant document every reference must resolve, including screens and automations. In a sketch, undefined names are warnings.
-- **Renamed: `wfes` is now `automations`** (§9), and the trigger and reader keys are `automation:`.
-- **Removed: `wfes` on change slices.** An automation now always works from a view: a view slice says it reads the view, and `trigger: { automation: … }` says which commands it issues. W4 checks for automations that read no view.
-- **Changed: `event` and `events` are merged** into one `events` named list (§12.3). Each item is `EventName: props`, or just the name in a sketch.
-- **Changed: a command is written like an event** (§12.2): `command: { AddUser: props }`, or just the name. The `name:` / `props:` keys are gone.
-- **Removed: the (extension) labels.** Everything in this document is part of the spec.
-- **Removed: warning W1** (past-tense and imperative names). It was a heuristic, better suited to a linter. The remaining warnings are renumbered W1–W4.
-- **Changed:** the `status` section is folded into §12.1, and view slices move to §12.6.
-- **Added: `Declined`** as a recommended `status` value (§12.1), for a slice the team decided not to build, with the reason in its `description`. W5 checks for the reason. Added on 2026-10-05.
-- **Changed: `story` is replaced by `meta`** (§12.7), which holds the story and any other information the team keeps on a slice. Changed on 2026-10-06.
-- **Added: `existing`** on slices (§12.1), for a slice that is already built. It is independent of `status`, so an existing slice can still need work. Added on 2026-10-06.
-- **Added: parts** (§3.2). A root file's `include` lists other files of the model, merged in order. E8 checks the paths and the parts. Added on 2026-10-06.
-- **Added: `userStory`** on slices (§12.1), for the user story behind the slice. Added on 2026-10-16.
-- **Added: `wireframe` on screen triggers and readers** (§12.5, §12.6), for an image of the screen as it looks in that slice. A relative `wireframe` path is relative to the file it is written in (§10.2). E5 covers a `wireframe` given with an automation or a system. Added on 2026-10-18.
-- **Changed: versioning** (§15) defines beta versions, corrections and breaking changes, and makes the §14 codes stable from the first beta version on. Appendix B groups the open questions by whether they must be answered before beta. §14 points to the new conformance suite. Changed on 2026-11-29.
-- **Decided: chapters and `status`** (Appendix B). Chapters, when added, will refer to slices in one flat list, with each slice in exactly one chapter. `status` stays free text, and any value is allowed (§12.1). Decided on 2026-11-29.
-- **Changed: E5 is split** (§14). E5 keeps a slice that is neither kind or mixes both. A value with the wrong shape, such as `existing`, `meta` or `wireframe`, is now E9. So is a section that isn't a list, which no code covered before. Changed on 2026-11-29.
-- **Added: a list of triggers** (§12.5), for a command issued from more than one place, such as two screens. A single trigger is still a mapping. E9 covers a list with fewer than two triggers, one named twice, or an `automation`. Added on 2026-11-29.
-- **Added: error E10** (§3.1, §14) for a key the spec does not define. Such a key was already an error, without a code. Added on 2026-11-29.
-- **Changed: property maps take no extension keys** (§3.1). A key such as `x-color` in a property map is an error (E10), as the schema already checked. Changed on 2026-11-29.
-- **Migrating:** change `apiVersion` to `teml.org/v-alpha-003`, then:
-  - replace every alias (`*Name`) with the element's name and delete the anchors;
-  - rewrite merged view references as `- ViewName: [touched, props]`;
-  - replace type aliases with the short names, and `[T]` with `T[]` (moving lists of objects into named types);
-  - rename `wfes` to `automations` and `wfe:` to `automation:`;
-  - replace `event: { name: X, props: P }` with `events: [ { X: P } ]`;
-  - replace `command: { name: X, props: P }` with `command: { X: P }`, using the slice name for X when `name` was omitted;
-  - replace `story: X` with `meta: { Story: X }`;
-  - for each `wfes:` on a change slice, add a to-do view that the slice updates and a view slice whose `readBy` names the automation.
+The changes made during the alpha are listed in [v-alpha-003](teml-alpha-003.md#changes-from-v-alpha-002) and the versions before it.
+
+- **Migrating:** change `apiVersion` to `teml.org/v-beta-001`, and the schema in a `yaml-language-server` comment to `teml-beta-001.schema.json`.

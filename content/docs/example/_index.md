@@ -10,7 +10,7 @@ title: "Introduction to TEML"
 
 New to TEML? [Getting started](getting-started/) builds a first board step by step, with every example ready to paste into the viewer.
 
-This page is a quick tour of TEML **v-alpha-003**. The full rules are in the [Specification](specification/). To see models drawn as Event Modeling boards, visit the [demos](/demos/).
+This page is a quick tour of TEML **v-beta-001**. The full rules are in the [Specification](specification/). To see models drawn as Event Modeling boards, visit the [demos](/demos/).
 
 ---
 
@@ -40,7 +40,7 @@ slices:
 ## Document structure
 
 ```yaml
-apiVersion: teml.org/v-alpha-003
+apiVersion: teml.org/v-beta-001
 metadata:
   name: Hotel
 
@@ -179,7 +179,7 @@ For a view slice, `then` shows what the view contains after the `given` events.
 Add this line to the top of a compliant `.teml.yaml` file to get autocomplete and validation in VS Code (Red Hat YAML extension) and other editors that use yaml-language-server:
 
 ```yaml
-# yaml-language-server: $schema=https://teml.org/schema/teml-alpha-003.schema.json
+# yaml-language-server: $schema=https://teml.org/schema/teml-beta-001.schema.json
 ```
 
 ---
