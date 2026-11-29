@@ -140,7 +140,7 @@ The wireframe is a path or a link. A path is relative to the TEML file, so keep 
 
 ![Each screen sticky on the board now shows a small picture of its screen. Return Book's Loan Desk is selected, and the details below show its wireframe, a Return dialog, marked as this slice's own.](/guide/09-wireframes.png)
 
-Each screen sticky shows its picture, and the selected one shows it large in the details. Click the picture, or press <kbd>v</kbd>, to see it full size; the arrow keys step through every screen in timeline order:
+Each screen sticky shows its picture, and the selected one shows it large in the details. Click the picture, or press `v`, to see it full size; the arrow keys step through every screen in timeline order:
 
 ![The full-size view shows the Loan Desk with the Return dialog open, in Return Book, 4 of 4, with Previous and Next buttons.](/guide/09-full-size.png)
 
