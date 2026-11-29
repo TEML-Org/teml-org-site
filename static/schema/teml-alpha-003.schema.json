@@ -407,7 +407,21 @@
           "$ref": "#/$defs/name"
         },
         "trigger": {
-          "$ref": "#/$defs/trigger"
+          "description": "One trigger, or a list of at least two for a command issued from more than one place. An automation is always the only trigger (§12.5).",
+          "oneOf": [
+            { "$ref": "#/$defs/trigger" },
+            {
+              "type": "array",
+              "minItems": 2,
+              "uniqueItems": true,
+              "items": {
+                "allOf": [
+                  { "$ref": "#/$defs/trigger" },
+                  { "not": { "required": ["automation"] } }
+                ]
+              }
+            }
+          ]
         },
         "command": {
           "$ref": "#/$defs/command"
