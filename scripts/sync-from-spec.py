@@ -51,4 +51,4 @@ for f in sorted((spec_repo / "schema").glob("*.schema.json")):
 
 # Demo page, built by teml-tools
 (site / "static/demos").mkdir(parents=True, exist_ok=True)
-subprocess.run(["node", "build-demos.mjs", str(site / "static/demos/index.html")], cwd=tools_repo, check=True)
+subprocess.run(["node", "viewer/build-demos.mjs", str(site / "static/demos/index.html")], cwd=tools_repo, check=True)
