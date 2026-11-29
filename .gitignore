@@ -2,3 +2,6 @@
 public/
 resources/_gen/
 .hugo_build.lock
+
+# puppeteer-core for scripts/shoot-guide.mjs
+node_modules/
