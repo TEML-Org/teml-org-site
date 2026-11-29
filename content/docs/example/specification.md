@@ -96,9 +96,9 @@ Compliant documents **MAY** start with this comment, which lets YAML-aware edito
 
 ### 3.1 Extensions
 
-Any mapping **MAY** contain keys that start with `x-`, for example `x-color: orange`. Processors **MUST** ignore extension keys they do not understand.
+Any mapping except a property map **MAY** contain keys that start with `x-`, for example `x-color: orange`. Processors **MUST** ignore extension keys they do not understand.
 
-In compliant documents, every other key that this spec does not define is an **error**. The exceptions are property maps (§6), whose keys are property names.
+In compliant documents, every other key that this spec does not define is an error (E10). A property map (§6.1) is different: its keys are property names, which it defines itself. So a property map takes no extension keys, and a key in it that is not a valid property name, such as `x-color`, is an error (E10).
 
 ### 3.2 Parts (`include`)
 
@@ -373,11 +373,15 @@ screens:
 |---|---|---|
 | `actor` | Actor name | Who uses the screen. |
 | `description` | string | |
-| `wireframe` | string | URL or relative path of a mockup or image. |
+| `wireframe` | string | URL or relative path of a mockup or image of the screen. |
+
+A relative `wireframe` path is relative to the file it is written in, which for a part (§3.2) is the part's own file.
 
 A screen is used in two places:
 - as the **trigger** of a slice, where a person issues the command from it (§12.5);
 - as a **reader** of a view slice, where it displays the view (§12.6).
+
+A screen often looks different in each slice that uses it: one slice opens a dialog on it, another shows a list. Each of those slices **MAY** give its own `wireframe` where it names the screen (§12.5, §12.6). The screen's `wireframe` is shown for slices that don't.
 
 ---
 
@@ -450,7 +454,7 @@ slices:
 | `events` | list of Event | §12.3. **Required** in compliant documents. |
 | `views` | list of View update | §12.4. Views updated by the slice's events. |
 | `meta` | mapping | Information the team keeps on the slice (§12.7). |
-| `status` | string | Free-form state of the slice. Recommended values are `Planned`, `InDev`, `Completed` and `Declined`. `Declined` means the team decided not to build the slice; its `description` **SHOULD** say why. |
+| `status` | string | Free-form state of the slice. Recommended values are `Planned`, `InDev`, `Completed` and `Declined`, but any text is allowed. `Declined` means the team decided not to build the slice; its `description` **SHOULD** say why (W5). |
 | `existing` | boolean | `true` when the slice is already built. Omitted or `false`, the slice is new. |
 | `userStory` | string | The user story behind the slice: who wants the work and why. Tools show it when the slice is selected. |
 | `description` | string | |
@@ -530,7 +534,7 @@ Each listed property **MUST** be a property of the view. "Touched" covers both p
 
 ### 12.5 Trigger
 
-`trigger` records what issues the command. It is a single-key mapping:
+`trigger` records what issues the command. It is a mapping with exactly one of these keys:
 
 | Form | Meaning |
 |---|---|
@@ -539,6 +543,15 @@ Each listed property **MUST** be a property of the view. "Touched" covers both p
 | `trigger: { system: PaymentProvider }` | An external system issues the command by calling our API, for example a webhook callback (§11). |
 
 When `trigger` is omitted, the trigger is unspecified.
+
+A `screen` trigger **MAY** also give a `wireframe`: an image of the screen as it looks when the person issues this command, such as the screen with this command's dialog open. It is written like a screen's `wireframe` (§10.2), and for this slice it is shown instead of the screen's.
+
+```yaml
+- CheckIn:
+    trigger: { screen: FrontDeskConsole, wireframe: wireframes/check-in.svg }
+```
+
+A `wireframe` **MUST NOT** be given with `automation` or `system`.
 
 ### 12.6 View slices
 
@@ -561,7 +574,7 @@ A view slice shows where a view is read: a screen that displays it, or an automa
 | Key | Type | Description |
 |---|---|---|
 | `view` | View name | **Required.** The view being read. |
-| `readBy` | list of Reader | Who reads the view. Each item is a single-key mapping: `screen: <Screen>` or `automation: <Automation>`. |
+| `readBy` | list of Reader | Who reads the view. Each item is a mapping with exactly one of `screen: <Screen>` or `automation: <Automation>`. A `screen` reader **MAY** also give a `wireframe`, as a trigger can (§12.5): the screen as it shows this view. |
 | `meta` | mapping | As for change slices (§12.7). |
 | `status` | string | As for change slices (§12.1). |
 | `existing` | boolean | As for change slices (§12.1). |
@@ -572,6 +585,14 @@ A view slice shows where a view is read: a screen that displays it, or an automa
 A view slice **MUST NOT** contain the change-slice keys `agg`, `trigger`, `command`, `events` or `views`.
 
 A view **MAY** appear in more than one view slice, for example when it is shown at different points on the timeline.
+
+```yaml
+- ShowArrivals:
+    view: Arrivals
+    readBy:
+      - screen: FrontDeskConsole
+        wireframe: wireframes/arrivals.svg    # the console showing today's arrivals
+```
 
 On a board, a view slice's readers are drawn to the **right** of its view, because the view must exist before anything can read it (Appendix C).
 
@@ -639,16 +660,20 @@ specs:
 
 These rules apply to compliant documents. For sketches, processors **SHOULD** report the same problems as warnings.
 
+The conformance suite in [`conformance/`](https://github.com/TEML-Org/Teml-spec/blob/main/conformance/) has at least one document for each rule, with the problems a processor must report for it.
+
 **Errors**
 
 - E1 `apiVersion` is missing or not supported, or `metadata.name` is missing.
 - E2 A name is duplicated within a named list, or an event name is used by more than one slice. This applies across all of a model's files (§3.2).
 - E3 A reference does not resolve to a defined element of the expected kind (§5).
 - E4 A property is untyped, or a type expression names an unknown type.
-- E5 A slice is neither a change slice nor a view slice, or mixes keys of both kinds; or a slice key has the wrong shape, such as `existing` that isn't `true` or `false`, or a `meta` value that is a list or a mapping.
+- E5 A slice is neither a change slice nor a view slice, or mixes keys of both kinds (§12).
 - E6 A view update lists a property the view does not have.
 - E7 A spec instance names an unknown command, event or view, or a property it does not define; or its `when`/`then` does not fit the slice (§13).
 - E8 An `include` path is not allowed, or names a file that cannot be read or is listed twice; or a part contains `apiVersion`, `metadata` or `include` (§3.2).
+- E9 A value has the wrong shape, such as a section that isn't a list (§4), `existing` that isn't `true` or `false` (§12.1), a `meta` value that is a list or a mapping (§12.7), or a `wireframe` on a trigger or reader that isn't a screen (§12.5, §12.6).
+- E10 A mapping has a key that this spec does not define and that is not an extension key; or a property map has a key that is not a valid property name (§3.1).
 
 **Warnings**
 
@@ -662,10 +687,30 @@ These rules apply to compliant documents. For sketches, processors **SHOULD** re
 
 ## 15. Versioning
 
-- `apiVersion` identifies the spec version as `teml.org/<version>`.
-- Alpha versions are numbered `v-alpha-001`, `v-alpha-002`, and so on. Any alpha version may make breaking changes.
-- Stable versions will be numbered `v001`, `v002`, and so on. Once stable versions exist, a newer version **SHOULD** only add optional features.
+`apiVersion` identifies the spec version as `teml.org/<version>`. TEML goes through three stages:
+
+| Stage | Numbered | Breaking changes | A published version changes |
+|---|---|---|---|
+| Alpha | `v-alpha-001`, `v-alpha-002`, … | Any version may make them. | Yes. Accepted changes amend the current alpha version. |
+| Beta | `v-beta-001`, `v-beta-002`, … | Rare, and only in a new version, with migration steps. | Only for corrections (below). |
+| Stable | `v001`, `v002`, … | None. A newer version **SHOULD** only add optional features. | Only for corrections (below). |
+
+A **breaking change** is one that makes a valid document invalid, or changes what a valid document means. A new warning (§14) is not a breaking change. A new error is a breaking change, unless it applies only to syntax added in the same version.
+
+A **correction** fixes a typo, unclear wording, a broken link or an example that contradicts the spec. It does not change which documents are valid or what they mean. A published beta or stable version receives corrections only; every other change goes into the next version.
+
+**Beta.** The first beta version is feature-complete for the first stable version. Every feature planned for `v001` is either in it, or listed in Appendix B as one that can be added later without breaking documents. Then:
+
+- A new beta version **MAY** add features.
+- A new beta version **MAY** make a breaking change only when the need cannot be met by adding something. Its "Changes from" section **MUST** give the migration steps, and they **SHOULD** be simple enough for a tool to apply.
+- When a beta version has been published for three months without any breaking change being accepted, it is republished as `v001`. Apart from `apiVersion`, nothing in it changes.
+
+**Error and warning codes.** From the first beta version on, the codes in §14 keep their meaning. A rule's wording **MAY** be clarified, but a code is never reused for a different problem. A new rule takes the next free number. A rule that is removed keeps its code, marked as retired.
+
+**Processors.**
+
 - Processors **MUST** reject an `apiVersion` they do not recognise.
+- A processor **MAY** support more than one version. When it rejects a document because of its version, it **SHOULD** say which versions it supports.
 
 ---
 
@@ -676,16 +721,52 @@ These rules apply to compliant documents. For sketches, processors **SHOULD** re
 - [`Examples/hotel.teml.yaml`](https://github.com/TEML-Org/Teml-spec/blob/main/Examples/hotel.teml.yaml): the classic Event Modeling hotel example, using actors, screens, view slices, automations, and an external payment provider that calls our API.
 - [`Examples/hotel-split/`](https://github.com/TEML-Org/Teml-spec/blob/main/Examples/hotel-split/): the same model split across a root file and three parts (§3.2).
 - [`Examples/features/existing-slices.teml.yaml`](https://github.com/TEML-Org/Teml-spec/blob/main/Examples/features/existing-slices.teml.yaml): changes to a running system, with existing and new slices (§12.1).
+- [`Examples/features/wireframes.teml.yaml`](https://github.com/TEML-Org/Teml-spec/blob/main/Examples/features/wireframes.teml.yaml): one screen with a different wireframe in each slice (§10.2, §12.5, §12.6).
 
 ## Appendix B. Open questions
 
-- **More from parts.** Parts that include other parts; `include` paths outside the root's folder or as URLs; a schema for parts, so editors can check them on their own; and a way to place a part's slices other than after the root's (§3.2).
-- **Chapters.** Grouping slices into named chapters on the timeline.
-- **Nested properties in view updates.** `- RoomAvailability: [rooms]` cannot say which properties *inside* `rooms` a slice touches. A dotted name such as `rooms.bookedNights` is one option.
-- **Command errors** (not planned). Declaring the errors a command can produce, so that `error:` names in specs can be checked. Decided on 2026-10-06 to leave this out to keep the spec small: `error:` names stay free text, and the specs that use them already list how a command can fail.
-- **Repeated props.** A command's props often repeat its event's props. A shorthand could cut the duplication.
-- **API endpoints.** Should `trigger: { system: … }` be able to name the endpoint the system calls (for example `POST /webhooks/payments`), the way a screen names its wireframe?
-- **Systems reading views.** Should `readBy` accept `system:` for an external system that queries one of our views through the API?
+The open questions are in three groups, so that the first beta version (§15) can be complete without answering all of them:
+
+- **Before beta** (§B.1): answering one later could break documents, so it is answered before `v-beta-001`.
+- **Can be added later** (§B.2): it can be answered in any version without breaking documents. A key that this spec does not define is an error today (§3.1), so a new key or form only makes invalid documents valid. Each item says what must stay true for that.
+- **Not planned** (§B.3): considered and set aside, with the reason.
+
+### B.1 Before beta
+
+None. The questions that had to be answered before beta were answered on 2026-11-29: the shape of chapters (§B.2) and the values of `status` (§B.3).
+
+### B.2 Can be added later
+
+- **Chapters.** Grouping slices into named chapters on the timeline. The shape is decided, so that chapters can be added later without moving any slice:
+    - `slices` stays one flat list in timeline order. Chapters refer to slices; they never hold them.
+    - Each slice is in exactly one chapter. A chapter names only the slice it starts at, and runs until the next chapter starts.
+    - Slices before the first chapter's `from` slice form an unnamed opening chapter.
+
+    ```yaml
+    chapters:
+      - SettingUp: { from: RegisterGuest }
+      - Booking:   { from: BrowseRooms }
+      - Stay:      { from: CheckIn }
+    ```
+
+    So a slice cannot be in two chapters, and a chapter cannot have gaps. A step that happens again later in the story is written again: a view **MAY** be read in more than one view slice (§12.6). Until chapters are added, a team can put each chapter in its own part (§3.2), as [`Examples/hotel-split/`](https://github.com/TEML-Org/Teml-spec/blob/main/Examples/hotel-split/) does.
+- **More from parts** (§3.2):
+    - parts that include other parts;
+    - `include` paths outside the root's folder, or URLs;
+    - a schema for parts, so editors can check them on their own;
+    - a way to place a part's slices other than after the root's.
+
+    Each one only allows something §3.2 forbids today. The order stays the root's slices followed by each part's slices in turn; any way to place them differently is something a part opts into.
+- **Nested properties in view updates.** `- RoomAvailability: [rooms]` cannot say which properties *inside* `rooms` a slice touches. A dotted name such as `rooms.bookedNights` is one option. A property name cannot contain `.` (§6.1), so a dotted name is invalid today and can be given a meaning later.
+- **Repeated props.** A command's props often repeat its event's props. A shorthand could cut the duplication. Any shorthand must be new syntax: a command written as a bare name (§12.2) keeps meaning "props unspecified". Weigh any proposal against "one way to write each thing" (CONTRIBUTING.md).
+- **API endpoints.** Should `trigger: { system: … }` be able to name the endpoint the system calls (for example `POST /webhooks/payments`), the way a screen names its wireframe? This would be an optional key next to `system`. It was added once and taken out again (§12.8 in an earlier draft of this version).
+- **Systems reading views.** Should `readBy` accept `system:` for an external system that queries one of our views through the API? This would be a new reader key, next to `screen` and `automation` (§12.6).
+- **Checking wireframe files.** A warning for a relative `wireframe` path that names a missing file. It is left to tools for now, because a model is often checked without its images. A new warning does not make any document invalid (§15).
+
+### B.3 Not planned
+
+- **A fixed set of `status` values.** `status` stays free text, with recommended values (§12.1). Limiting it to a fixed set would turn every other value into an error. W5 is the only rule that depends on a `status` value. Decided on 2026-11-29.
+- **Command errors.** Declaring the errors a command can produce, so that `error:` names in specs can be checked. Decided on 2026-10-06 to leave this out to keep the spec small: `error:` names stay free text, and the specs that use them already list how a command can fail. If it is ever added, declaring a command's errors must be optional, so that today's specs stay valid.
 
 ## Appendix C. Drawing a board (informative)
 
@@ -714,6 +795,10 @@ Within a change slice, the trigger is drawn directly above its command, and the 
 
 Following Event Modeling convention: commands are blue, events orange, read models green, and screens white. Automations are marked with a gear (⚙).
 
+### C.4 Wireframes
+
+A screen is drawn in each slice that uses it, so each slice can show the screen as it looks there. Tools **SHOULD** show the wireframe on the screen's sticky, for example as a thumbnail that opens full size, using the slice's own `wireframe` (§12.5, §12.6) and otherwise the screen's (§10.2). A `wireframe` that isn't an image, such as a link to a design tool, is shown as a link. A tool that opened the model from a URL resolves relative paths against that URL.
+
 ## Changes from v-alpha-002
 
 v-alpha-003 removes features rather than adding them. Each removed feature had a simpler equivalent already in the language.
@@ -735,6 +820,12 @@ v-alpha-003 removes features rather than adding them. Each removed feature had a
 - **Added: `existing`** on slices (§12.1), for a slice that is already built. It is independent of `status`, so an existing slice can still need work. Added on 2026-10-06.
 - **Added: parts** (§3.2). A root file's `include` lists other files of the model, merged in order. E8 checks the paths and the parts. Added on 2026-10-06.
 - **Added: `userStory`** on slices (§12.1), for the user story behind the slice. Added on 2026-10-16.
+- **Added: `wireframe` on screen triggers and readers** (§12.5, §12.6), for an image of the screen as it looks in that slice. A relative `wireframe` path is relative to the file it is written in (§10.2). E5 covers a `wireframe` given with an automation or a system. Added on 2026-10-18.
+- **Changed: versioning** (§15) defines beta versions, corrections and breaking changes, and makes the §14 codes stable from the first beta version on. Appendix B groups the open questions by whether they must be answered before beta. §14 points to the new conformance suite. Changed on 2026-11-29.
+- **Decided: chapters and `status`** (Appendix B). Chapters, when added, will refer to slices in one flat list, with each slice in exactly one chapter. `status` stays free text, and any value is allowed (§12.1). Decided on 2026-11-29.
+- **Changed: E5 is split** (§14). E5 keeps a slice that is neither kind or mixes both. A value with the wrong shape, such as `existing`, `meta` or `wireframe`, is now E9. So is a section that isn't a list, which no code covered before. Changed on 2026-11-29.
+- **Added: error E10** (§3.1, §14) for a key the spec does not define. Such a key was already an error, without a code. Added on 2026-11-29.
+- **Changed: property maps take no extension keys** (§3.1). A key such as `x-color` in a property map is an error (E10), as the schema already checked. Changed on 2026-11-29.
 - **Migrating:** change `apiVersion` to `teml.org/v-alpha-003`, then:
   - replace every alias (`*Name`) with the element's name and delete the anchors;
   - rewrite merged view references as `- ViewName: [touched, props]`;

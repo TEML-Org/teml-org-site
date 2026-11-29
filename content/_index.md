@@ -64,7 +64,7 @@ The model is a text file that lives in Git next to the code.
 - **Write one.** The [Getting started guide](docs/example/getting-started/) builds a small library system step by step, from a first sketch to a complete, checked model.
 - **See it as you type.** The [TEML Viewer](https://tools.teml.org/) draws the board and lists problems live. It can open a model from GitHub and commit your changes back.
 - **Review it like code.** The [TEML GitHub Action](https://github.com/TEML-Org/teml-action) comments on each pull request that changes a model: what changed, slice by slice, with the board before and after.
-- **Know the rules.** The [Specification](docs/example/specification/) (**v-alpha-003**, a working draft) and its [JSON Schema](/schema/teml-alpha-003.schema.json) for editors and tools. [A Simple Example](docs/example/simple-user-example/) and the [Introduction to TEML](docs/example/) are shorter tours.
+- **Know the rules.** The [Specification](docs/example/specification/) (**v-alpha-003**, ready for beta) and its [JSON Schema](/schema/teml-alpha-003.schema.json) for editors and tools. [A Simple Example](docs/example/simple-user-example/) and the [Introduction to TEML](docs/example/) are shorter tours.
 
 ## **Have your own software project in mind?**
 
@@ -76,7 +76,7 @@ This opens a public discussion on GitHub, so share only what you're happy for ot
 
 ## **Where TEML is today**
 
-TEML is young: the language is an alpha draft, and the tools around it already work.
+TEML is young, but it is settling: the language is ready for its first beta, and the tools around it already work and are open source.
 
 **Works today**
 
@@ -84,10 +84,11 @@ TEML is young: the language is an alpha draft, and the tools around it already w
 - **The [TEML Viewer](https://tools.teml.org/)**: the board as you type, problems listed live, each step's details and examples, screen wireframes, an ER diagram, comparing two versions, share links, opening from GitHub and committing back, and SVG or PNG export.
 - **The `teml` command**: `teml check` reports problems, `teml render` draws the board as SVG and `teml diff` describes what changed between two versions. It runs anywhere with Node 18 or later: `curl -fsSLO https://tools.teml.org/teml.mjs`.
 - **The [TEML GitHub Action](https://github.com/TEML-Org/teml-action)**: a comment on each pull request that changes a model.
+- **Open source.** The viewer and the `teml` command are in [TEML-Org/teml-tools](https://github.com/TEML-Org/teml-tools), under the Apache 2.0 license.
 
 **Still changing**
 
-- **The language.** Names and structure can still change, as they did from v-alpha-002 to v-alpha-003. While TEML is in alpha, accepted changes update the current draft. Each model names the draft it follows in its `apiVersion` line.
+- **The language, until beta.** v-alpha-003 has answered every question that had to be settled before beta, and the next version will be v-beta-001. Until then, accepted changes still update the current draft. From the first beta on, a published version changes only for corrections, breaking changes are rare and come with migration steps, and error and warning codes keep their meaning. Each model names the version it follows in its `apiVersion` line.
 - **What comes next is decided by real use.** A change to the language starts from a concrete need; see [how to propose one](https://github.com/TEML-Org/Teml-spec/blob/main/CONTRIBUTING.md).
 
 **Not yet**
@@ -102,7 +103,7 @@ TEML is open source, and right now the most useful help is feedback on the langu
 - **Tell us where it falls short.** Write a model for something real. If TEML can't express what it needs, or only awkwardly, [open an issue on Teml-spec](https://github.com/TEML-Org/Teml-spec/issues/new) with a short snippet. That's how the language changes: each change starts from a concrete need ([how proposals work](https://github.com/TEML-Org/Teml-spec/blob/main/CONTRIBUTING.md)).
 - **Share an example.** A real or realistic model, and what was hard to write, helps decide what comes next. Post it as an issue on Teml-spec too.
 - **Fix small things.** Typos, unclear wording, broken links and mistakes in examples don't need an issue first. Open a pull request on [Teml-spec](https://github.com/TEML-Org/Teml-spec) or on [this website](https://github.com/TEML-Org/teml-org-site).
-- **Report problems with the tools.** For the GitHub Action, use [its issues](https://github.com/TEML-Org/teml-action/issues). The viewer's and the `teml` command's code isn't public yet, so report those on [this website's issues](https://github.com/TEML-Org/teml-org-site/issues).
+- **Report problems with the tools.** For the GitHub Action, use [its issues](https://github.com/TEML-Org/teml-action/issues). For the viewer and the `teml` command, use [teml-tools' issues](https://github.com/TEML-Org/teml-tools/issues).
 
 ---
 
@@ -134,4 +135,4 @@ The **Event Modeling Language Org** exists to:
 - Develop and promote an **agreed-upon standard** for Event Modeling.
 - Enable the design and implementation of **tools** for Event Modeling.
 
-TEML is an open-source project. The specification and examples live in [TEML-Org/Teml-spec](https://github.com/TEML-Org/Teml-spec), and this website in [TEML-Org/teml-org-site](https://github.com/TEML-Org/teml-org-site).
+TEML is an open-source project. The specification and examples live in [TEML-Org/Teml-spec](https://github.com/TEML-Org/Teml-spec), the viewer and the `teml` command in [TEML-Org/teml-tools](https://github.com/TEML-Org/teml-tools), the GitHub Action in [TEML-Org/teml-action](https://github.com/TEML-Org/teml-action), and this website in [TEML-Org/teml-org-site](https://github.com/TEML-Org/teml-org-site).

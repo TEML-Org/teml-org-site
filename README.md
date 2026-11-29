@@ -4,7 +4,7 @@ TEML stands for 'The Event Modeling Language'.
 
 ## Updating from the spec
 
-The specification page and the JSON Schemas are copied from the [Teml-spec](https://github.com/TEML-Org/Teml-spec) repository. The demo page is built by teml-tools (private for now), from the spec commit that teml-tools pins in its `spec/` submodule. Don't edit any of them here. Change them in their repository, then run:
+The specification page and the JSON Schemas are copied from the [Teml-spec](https://github.com/TEML-Org/Teml-spec) repository. The demo page is built by [teml-tools](https://github.com/TEML-Org/teml-tools), from the spec commit that teml-tools pins in its `spec/` submodule. Don't edit any of them here. Change them in their repository, then run:
 
 ```sh
 python3 scripts/sync-from-spec.py ../Teml-spec ../teml-tools
