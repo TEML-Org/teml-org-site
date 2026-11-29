@@ -11,7 +11,7 @@ First we will view the sections and then at the end we can see the whole documen
 ## Document Header:
 
 ```yaml
-apiVersion: teml.org/v-alpha-003
+apiVersion: teml.org/v-beta-001
 metadata:
   name: sample
 ```
@@ -89,7 +89,7 @@ A slice can also have a `trigger` for the command (a screen, an automation or an
 ## The full document:
 
 ```yaml
-apiVersion: teml.org/v-alpha-003
+apiVersion: teml.org/v-beta-001
 metadata:
   name: sample
 # Aggregates

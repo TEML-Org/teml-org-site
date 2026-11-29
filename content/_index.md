@@ -64,7 +64,7 @@ The model is a text file that lives in Git next to the code.
 - **Write one.** The [Getting started guide](docs/example/getting-started/) builds a small library system step by step, from a first sketch to a complete, checked model.
 - **See it as you type.** The [TEML Viewer](https://tools.teml.org/) draws the board and lists problems live. It can open a model from GitHub and commit your changes back.
 - **Review it like code.** The [TEML GitHub Action](https://github.com/TEML-Org/teml-action) comments on each pull request that changes a model: what changed, slice by slice, with the board before and after.
-- **Know the rules.** The [Specification](docs/example/specification/) (**v-alpha-003**, ready for beta) and its [JSON Schema](/schema/teml-alpha-003.schema.json) for editors and tools. [A Simple Example](docs/example/simple-user-example/) and the [Introduction to TEML](docs/example/) are shorter tours.
+- **Know the rules.** The [Specification](docs/example/specification/) (**v-beta-001**, the first beta) and its [JSON Schema](/schema/teml-beta-001.schema.json) for editors and tools. [A Simple Example](docs/example/simple-user-example/) and the [Introduction to TEML](docs/example/) are shorter tours.
 
 ## **Have your own software project in mind?**
 
@@ -76,11 +76,11 @@ This opens a public discussion on GitHub, so share only what you're happy for ot
 
 ## **Where TEML is today**
 
-TEML is young, but it is settling: the language is ready for its first beta, and the tools around it already work and are open source.
+TEML is young, but it is settling: the language is in its first beta, and the tools around it already work and are open source.
 
 **Works today**
 
-- **The language**, [v-alpha-003](docs/example/specification/): write a quick sketch or a complete, checked model, split it across files if it grows, and get autocomplete in editors from the [JSON Schema](/schema/teml-alpha-003.schema.json).
+- **The language**, [v-beta-001](docs/example/specification/): write a quick sketch or a complete, checked model, split it across files if it grows, and get autocomplete in editors from the [JSON Schema](/schema/teml-beta-001.schema.json).
 - **The [TEML Viewer](https://tools.teml.org/)**: the board as you type, problems listed live, each step's details and examples, screen wireframes, an ER diagram, comparing two versions, share links, opening from GitHub and committing back, and SVG or PNG export.
 - **The `teml` command**: `teml check` reports problems, `teml render` draws the board as SVG and `teml diff` describes what changed between two versions. It runs anywhere with Node 18 or later: `curl -fsSLO https://tools.teml.org/teml.mjs`.
 - **The [TEML GitHub Action](https://github.com/TEML-Org/teml-action)**: a comment on each pull request that changes a model.
@@ -88,7 +88,7 @@ TEML is young, but it is settling: the language is ready for its first beta, and
 
 **Still changing**
 
-- **The language, until beta.** v-alpha-003 has answered every question that had to be settled before beta, and the next version will be v-beta-001. Until then, accepted changes still update the current draft. From the first beta on, a published version changes only for corrections, breaking changes are rare and come with migration steps, and error and warning codes keep their meaning. Each model names the version it follows in its `apiVersion` line.
+- **The language, in beta.** v-beta-001, published on 2026-11-29, is the first beta. A published version now changes only for corrections, breaking changes are rare and come with migration steps, and error and warning codes keep their meaning. New features go into the next beta version. Each model names the version it follows in its `apiVersion` line.
 - **What comes next is decided by real use.** A change to the language starts from a concrete need; see [how to propose one](https://github.com/TEML-Org/Teml-spec/blob/main/CONTRIBUTING.md).
 
 **Not yet**
